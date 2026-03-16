@@ -5,6 +5,7 @@ from commentstoreapp.commentstore import CommentStore
 from datetime import datetime
 
 store = CommentStore()
+cmnt_list = list(store.commentlist.queue)
 
 
 @csrf_exempt
@@ -27,19 +28,9 @@ def commentstore(request):
         store.insertcomment(request.POST.get('name'),
                             date_object,
                             request.POST.get('comment'))
-        htmltable = "<table>\n"\
-                    + "  <tr>\n"\
-                    + "    <th>Name</th>\n"\
-                    + "    <th>Date</th>\n"\
-                    + "    <th>Comment</th>\n"\
-                    + "  </tr>\n"
-        for cmnt in list(store.commentlist.queue):
-            htmltable = htmltable + "  <tr>\n"\
-                        + "    <td>" + cmnt.name + "</td>\n"\
-                        + "    <td>" + str(cmnt.visitdate) + "</td>\n"\
-                        + "    <td>" + cmnt.commentstr + "</td>\n"\
-                        + "  </tr>\n";
-        html = "<html><body> " + htmltable + "</body></html>"
-        return HttpResponse(html)
+        return HttpResponseRedirect("/home/")
 def home(request):
-	return render(request, "commentstoreapp/home.html")
+    cmnt_list = list(store.commentlist.queue)
+    return render(request, "commentstoreapp/home.html", {'cmnt_list': cmnt_list})
+def comment(request):
+    return render(request, "commentstoreapp/comment.html")

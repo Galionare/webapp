@@ -23,5 +23,6 @@ urlpatterns = [
     path('home/', views.home, name="home"),
     path('commentstore/', include('commentstoreapp.urls')),
     path('admin/', admin.site.urls),
+    path('comment/', views.comment, name="comment"),
 
 ]
